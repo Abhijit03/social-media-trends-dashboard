@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendPulse - Social Media Trends Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+ :root {
+    --primary: #d4af37;
+    --primary-light: #e6c862;
+    --primary-dark: #b8941f;
+    --secondary: #1a1a1a;
+    --accent: #c9a227;
+    --accent-gradient: linear-gradient(135deg, #d4af37, #1a1a1a);
+    --light: #fffdf0;
+    --dark: #2a2118;
+    --success: #27ae60;
+    --warning: #d4af37;
+    --info: #3498db;
+    --instagram: #E1306C;
+    --twitter: #1DA1F2;
+    --youtube: #FF0000;
+    --google: #4285F4;
+    --card-bg: #ffffff;
+    --sidebar-bg: #fefce8;
+    --text-primary: #2a2118;
+    --text-secondary: #8b7500;
+}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            --light: #1e1e2f;
+            --dark: #f8f9fa;
+            --card-bg: #2d2b55;
+            --sidebar-bg: #252547;
+            --text-primary: #f8f9fa;
+            --text-secondary: #b8b8d0;
+            background: linear-gradient(135deg, #1e1e2f 0%, #2d2b55 100%);
+        }
+
+        .dashboard-header {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 20px rgba(54, 209, 220, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .time-filter select {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            padding: 8px 15px;
+            color: white;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--text-primary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav .active a {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .sidebar-nav i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .trending-categories h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .tag {
+            background: rgba(108, 99, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+
+        .dark-mode .tag {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary-light);
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .custom-card {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+            background: var(--card-bg);
+            position: relative;
+        }
+
+        .custom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header-custom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background: var(--light);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .card-header-custom {
+            background: rgba(45, 43, 85, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-header-custom i {
+            font-size: 1.5rem;
+        }
+
+        .card-header-custom i.fa-instagram {
+            color: var(--instagram);
+        }
+
+        .card-header-custom i.fa-twitter {
+            color: var(--twitter);
+        }
+
+        .card-header-custom i.fa-youtube {
+            color: var(--youtube);
+        }
+
+        .card-header-custom i.fa-google {
+            color: var(--google);
+        }
+
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .trend-indicator.up {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .trend-indicator.down {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            height: 100%;
+            position: relative;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .chart-controls button {
+            background: rgba(108, 99, 255, 0.1);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+
+        .chart-controls button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .filter-btn {
+            background: rgba(108, 99, 255, 0.1);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
+        }
+
+        .trend-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trend-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .trend-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-platform {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .trend-sentiment {
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .sentiment-positive {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .sentiment-negative {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .sentiment-neutral {
+            background: rgba(108, 117, 125, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .insight-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .insight-header i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .confidence {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .chart-placeholder {
+            background: var(--light);
+            border-radius: 5px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .dark-mode .chart-placeholder {
+            background: rgba(45, 43, 85, 0.5);
+        }
+
+        /* New Features Styling */
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 5px 15px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-action-btn {
+            background: white;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .dark-mode .quick-action-btn {
+            background: var(--card-bg);
+            border-color: rgba(108, 99, 255, 0.3);
+            color: var(--primary-light);
+        }
+
+        .quick-action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .trending-item-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .trending-item-content {
+            flex: 1;
+        }
+
+        .progress-bar-custom {
+            height: 6px;
+            border-radius: 3px;
+            background: var(--light);
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .export-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(108, 99, 255, 0.3);
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .dark-mode .notification-dropdown {
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .notification-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .notification-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .dark-mode .notification-item.unread {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .dark-mode ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .search-bar input {
+                width: 150px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+            
+            .quick-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .search-bar input {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="dashboard-header py-3">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>TrendPulse</h1>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                    <div class="time-filter">
+                        <select id="timeRange" class="form-select">
+                            <option value="today">Today</option>
+                            <option value="week" selected>This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" class="form-control" placeholder="Search trends...">
+                        <button class="btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 position-relative">
+                        <button class="btn text-white position-relative" id="notificationBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                            </span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-item unread">
+                                <strong>New trend detected</strong>
+                                <p class="mb-0 small">#AIRevolution is trending on Twitter</p>
+                                <span class="text-muted small">2 min ago</span>
+                            </div>
+                            <div class="notification-item">
+                                <strong>Weekly report ready</strong>
+                                <p class="mb-0 small">Your weekly trends report is available</p>
+                                <span class="text-muted small">1 hour ago</span>
+                            </div>
+                            <div class="notification-item">
+                                <strong>Trend prediction</strong>
+                                <p class="mb-0 small">#SustainableTech expected to grow 15%</p>
+                                <span class="text-muted small">3 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn text-white dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                                <img src="https://ui-avatars.com/api/?name=User&background=6c63ff&color=fff" alt="User Avatar" class="rounded-circle me-2" width="32" height="32">
+                                User
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                                <li><a class="dropdown-item" href="#" id="exportDataBtn"><i class="fas fa-download me-2"></i>Export Data</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 p-0 sidebar">
+                <div class="d-flex flex-column h-100 p-3">
+                    <nav class="sidebar-nav mb-4">
+                        <ul class="list-unstyled">
+                            <li class="mb-2 active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                            <li class="mb-2"><a href="#"><i class="fas fa-hashtag"></i> Hashtags</a></li>
+                            <li class="mb-2"><a href="#"><i class="fas fa-video"></i> Videos</a></li>
+                            <li class="mb-2"><a href="#"><i class="fas fa-newspaper"></i> News</a></li>
+                            <li class="mb-2"><a href="#"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+                            <li class="mb-2"><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="trending-categories mt-auto">
+                        <h3>Trending Categories</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="tag">#Technology</span>
+                            <span class="tag">#Entertainment</span>
+                            <span class="tag">#Sports</span>
+                            <span class="tag">#Politics</span>
+                            <span class="tag">#Fashion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 col-md-9 p-4">
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="quick-action-btn" id="quickExport">
+                        <i class="fas fa-file-export"></i>
+                        <span>Export Report</span>
+                    </div>
+                    <div class="quick-action-btn" id="addAlert">
+                        <i class="fas fa-bell"></i>
+                        <span>Set Alert</span>
+                    </div>
+                    <div class="quick-action-btn" id="compareTrends">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Compare Trends</span>
+                    </div>
+                    <div class="quick-action-btn" id="scheduleReport">
+                        <i class="fas fa-calendar"></i>
+                        <span>Schedule Report</span>
+                    </div>
+                </div>
+
+                <!-- Overview Cards -->
+                <section class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Trends Overview</h2>
+                        <button class="export-btn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card custom-card">
+                                <div class="card-header-custom">
+                                    <i class="fab fa-instagram"></i>
+                                    <span>Instagram</span>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title display-6" style="color: var(--primary)">245</h3>
+                                    <p class="card-text text-muted">Trending Posts</p>
+                                    <div class="trend-indicator up">
+                                        <i class="fas fa-arrow-up"></i> 12%
+                                    </div>
+                                    <div class="progress-bar-custom mt-2">
+                                        <div class="progress-bar-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card custom-card">
+                                <div class="card-header-custom">
+                                    <i class="fab fa-twitter"></i>
+                                    <span>Twitter</span>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title display-6" style="color: var(--primary)">189</h3>
+                                    <p class="card-text text-muted">Trending Topics</p>
+                                    <div class="trend-indicator up">
+                                        <i class="fas fa-arrow-up"></i> 8%
+                                    </div>
+                                    <div class="progress-bar-custom mt-2">
+                                        <div class="progress-bar-fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card custom-card">
+                                <div class="card-header-custom">
+                                    <i class="fab fa-youtube"></i>
+                                    <span>YouTube</span>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title display-6" style="color: var(--primary)">156</h3>
+                                    <p class="card-text text-muted">Viral Videos</p>
+                                    <div class="trend-indicator down">
+                                        <i class="fas fa-arrow-down"></i> 3%
+                                    </div>
+                                    <div class="progress-bar-custom mt-2">
+                                        <div class="progress-bar-fill" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card custom-card">
+                                <div class="card-header-custom">
+                                    <i class="fab fa-google"></i>
+                                    <span>Google Trends</span>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title display-6" style="color: var(--primary)">312</h3>
+                                    <p class="card-text text-muted">Search Trends</p>
+                                    <div class="trend-indicator up">
+                                        <i class="fas fa-arrow-up"></i> 15%
+                                    </div>
+                                    <div class="progress-bar-custom mt-2">
+                                        <div class="progress-bar-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="mb-5">
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="mb-0">Trends Over Time</h3>
+                                    <div class="d-flex gap-2">
+                                        <div class="chart-controls d-flex gap-1">
+                                            <button class="active">7D</button>
+                                            <button>30D</button>
+                                            <button>90D</button>
+                                        </div>
+                                        <button class="export-btn">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="chart-placeholder">
+                                    <canvas id="trendsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="chart-container">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="mb-0">Platform Distribution</h3>
+                                    <button class="export-btn">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                                <div class="chart-placeholder">
+                                    <canvas id="platformChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Trending Now Section -->
+                <section class="mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Trending Now</h2>
+                        <div class="d-flex gap-2">
+                            <div class="trending-filters d-flex gap-2">
+                                <button class="filter-btn active">All</button>
+                                <button class="filter-btn">Instagram</button>
+                                <button class="filter-btn">Twitter</button>
+                                <button class="filter-btn">YouTube</button>
+                                <button class="filter-btn">Google</button>
+                            </div>
+                            <button class="export-btn">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-xl-4 col-lg-6">
+                            <div class="trend-item d-flex">
+                                <img src="https://picsum.photos/60/60?random=1" class="trending-item-thumb" alt="Trend thumbnail">
+                                <div class="trending-item-content">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="trend-platform">
+                                            <i class="fab fa-twitter"></i>
+                                            <span>Twitter</span>
+                                        </div>
+                                        <div class="trend-sentiment sentiment-positive">
+                                            Positive
+                                        </div>
+                                    </div>
+                                    <h3 class="h5">#ArtificialIntelligence</h3>
+                                    <p class="text-muted small">Discussion around AI advancements and ethics has increased by 45% this week.</p>
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <span>12.5K mentions</span>
+                                        <span>3.2M reach</span>
+                                    </div>
+                                    <div class="progress-bar-custom">
+                                        <div class="progress-bar-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-4 col-lg-6">
+                            <div class="trend-item d-flex">
+                                <img src="https://picsum.photos/60/60?random=2" class="trending-item-thumb" alt="Trend thumbnail">
+                                <div class="trending-item-content">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="trend-platform">
+                                            <i class="fab fa-instagram"></i>
+                                            <span>Instagram</span>
+                                        </div>
+                                        <div class="trend-sentiment sentiment-neutral">
+                                            Neutral
+                                        </div>
+                                    </div>
+                                    <h3 class="h5">#SustainableFashion</h3>
+                                    <p class="text-muted small">Eco-friendly fashion brands are gaining traction with 78K new posts.</p>
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <span>78K posts</span>
+                                        <span>15.7M reach</span>
+                                    </div>
+                                    <div class="progress-bar-custom">
+                                        <div class="progress-bar-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-4 col-lg-6">
+                            <div class="trend-item d-flex">
+                                <img src="https://picsum.photos/60/60?random=3" class="trending-item-thumb" alt="Trend thumbnail">
+                                <div class="trending-item-content">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="trend-platform">
+                                            <i class="fab fa-youtube"></i>
+                                            <span>YouTube</span>
+                                        </div>
+                                        <div class="trend-sentiment sentiment-positive">
+                                            Positive
+                                        </div>
+                                    </div>
+                                    <h3 class="h5">Tech Reviews</h3>
+                                    <p class="text-muted small">New smartphone releases driving 2.3M views on tech review channels.</p>
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <span>450 videos</span>
+                                        <span>2.3M views</span>
+                                    </div>
+                                    <div class="progress-bar-custom">
+                                        <div class="progress-bar-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Insights Section -->
+                <section>
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">AI Insights</h2>
+                        <button class="export-btn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <i class="fas fa-brain"></i>
+                                    <h3 class="h5 mb-0">Trend Prediction</h3>
+                                </div>
+                                <div class="insight-content">
+                                    <p class="mb-2">#ArtificialIntelligence is expected to grow 25% in engagement over the next 48 hours based on current trajectory.</p>
+                                    <div class="confidence">85% confidence</div>
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary">Set Alert</button>
+                                        <button class="btn btn-sm btn-outline-secondary">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 col-md-6">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <h3 class="h5 mb-0">Theme Detection</h3>
+                                </div>
+                                <div class="insight-content">
+                                    <p class="mb-2">3 related trends detected: #SustainableFashion, #EcoFriendly, #GreenTech. These form a "Sustainability" theme.</p>
+                                    <div class="confidence">92% confidence</div>
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary">Set Alert</button>
+                                        <button class="btn btn-sm btn-outline-secondary">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 col-md-6">
+                            <div class="insight-card">
+                                <div class="insight-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <h3 class="h5 mb-0">Sentiment Analysis</h3>
+                                </div>
+                                <div class="insight-content">
+                                    <p class="mb-2">Positive sentiment around #NewTechRelease increased by 18% in the last 24 hours.</p>
+                                    <div class="confidence">78% confidence</div>
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary">Set Alert</button>
+                                        <button class="btn btn-sm btn-outline-secondary">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal fade" id="exportModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Export Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Select export format and date range:</p>
+                    <div class="mb-3">
+                        <label class="form-label">Format</label>
+                        <select class="form-select">
+                            <option>PDF Report</option>
+                            <option>CSV Data</option>
+                            <option>Excel Spreadsheet</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date Range</label>
+                        <select class="form-select">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Custom range</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Mock data for charts
+        const mockData = {
+            trends: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [
+                    {
+                        label: 'Instagram',
+                        data: [65, 59, 80, 81, 56, 55, 40],
+                        borderColor: '#E1306C',
+                        backgroundColor: 'rgba(225, 48, 108, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Twitter',
+                        data: [28, 48, 40, 19, 86, 27, 90],
+                        borderColor: '#1DA1F2',
+                        backgroundColor: 'rgba(29, 161, 242, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'YouTube',
+                        data: [45, 25, 60, 30, 70, 35, 50],
+                        borderColor: '#FF0000',
+                        backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            platforms: {
+                labels: ['Instagram', 'Twitter', 'YouTube', 'Google Trends'],
+                datasets: [{
+                    data: [30, 25, 20, 25],
+                    backgroundColor: [
+                        '#E1306C',
+                        '#1DA1F2',
+                        '#FF0000',
+                        '#4285F4'
+                    ]
+                }]
+            }
+        };
+
+        // Initialize charts and features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trends Chart
+            const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+            const trendsChart = new Chart(trendsCtx, {
+                type: 'line',
+                data: mockData.trends,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Platform Chart
+            const platformCtx = document.getElementById('platformChart').getContext('2d');
+            const platformChart = new Chart(platformCtx, {
+                type: 'doughnut',
+                data: mockData.platforms,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+
+            // Chart controls
+            const chartControls = document.querySelectorAll('.chart-controls button');
+            chartControls.forEach(button => {
+                button.addEventListener('click', function() {
+                    chartControls.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real app, this would update the chart data
+                    console.log('Time period changed to:', this.textContent);
+                });
+            });
+            
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real app, this would filter the trends
+                    console.log('Filter changed to:', this.textContent);
+                });
+            });
+            
+            // Time range selector
+            const timeRange = document.getElementById('timeRange');
+            timeRange.addEventListener('change', function() {
+                // In a real app, this would update the dashboard data
+                console.log('Time range changed to:', this.value);
+            });
+            
+            // Card click interactions
+            const cards = document.querySelectorAll('.custom-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    cards.forEach(c => c.classList.remove('border-primary'));
+                    this.classList.add('border-primary');
+                    
+                    // In a real app, this might show detailed analytics
+                    const platform = this.querySelector('.card-header-custom span').textContent;
+                    console.log('Selected platform:', platform);
+                });
+            });
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                if (document.body.classList.contains('dark-mode')) {
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                } else {
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+            });
+            
+            // Notification dropdown
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            
+            notificationBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                notificationDropdown.style.display = 
+                    notificationDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close notification dropdown when clicking elsewhere
+            document.addEventListener('click', function() {
+                notificationDropdown.style.display = 'none';
+            });
+            
+            // Export functionality
+            const exportButtons = document.querySelectorAll('.export-btn, #exportDataBtn, #quickExport');
+            const exportModal = new bootstrap.Modal(document.getElementById('exportModal'));
+            
+            exportButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    exportModal.show();
+                });
+            });
+            
+            // Quick actions
+            document.getElementById('addAlert').addEventListener('click', function() {
+                alert('Alert feature would open a dialog to set up trend alerts');
+            });
+            
+            document.getElementById('compareTrends').addEventListener('click', function() {
+                alert('Trend comparison feature would open a comparison view');
+            });
+            
+            document.getElementById('scheduleReport').addEventListener('click', function() {
+                alert('Schedule report feature would open a scheduling dialog');
+            });
+            
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* bootstrap-custom.css */
+:root {
+    --primary: #10b981;
+    --secondary: #047857;
+    --accent: #0d9488;
+    --light: #f0fdf4;
+    --dark: #064e3b;
+    --success: #34d399;
+    --warning: #f59e0b;
+    --info: #06b6d4;
+    --instagram: #E1306C;
+    --twitter: #1DA1F2;
+    --youtube: #FF0000;
+    --google: #4285F4;
+}
+
+/* Custom component styles that Bootstrap doesn't cover */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.card-header-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+    background: var(--light);
+}
+
+.trend-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+/* Your custom color variations */
+.trend-indicator.up {
+    background: rgba(76, 201, 240, 0.2);
+    color: var(--success);
+}
+
+/* Keep only truly unique components */
